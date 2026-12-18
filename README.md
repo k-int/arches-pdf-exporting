@@ -35,6 +35,11 @@ Note that the export option and report button will only become visible if HTML t
 
 5. This application requires the pip package [weasyprint](https://pypi.org/project/weasyprint/). Run `pip install weasyprint` to install the package. There are also some additional installation steps which can be found on the weasyprint [documentation site](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation), e.g. for Ubuntu you also need to run `sudo apt install libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0`
 
+**Fonts:** PDFs are rendered on the server, so they can only use fonts installed there. Missing characters show as empty squares ("tofu") in the PDF (HTML exports are rendered by the user's browser with the user's own fonts, so they can look correct even when the PDF doesn't). For Chinese, Japanese or Korean text, install a CJK font on every server that generates PDFs, including Celery workers, then restart them:
+    ```
+    sudo apt install fonts-noto-cjk && fc-cache -f
+  ```
++
 6. Start your project
     ```
     python manage.py runserver
