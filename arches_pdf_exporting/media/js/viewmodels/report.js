@@ -71,6 +71,7 @@ define([
                     total: 1,
                     exportsystemvalues: false,
                     exportresperpdf: true,
+                    reportexport: true,
                     "term-filter": JSON.stringify([{
                         "inverted": false, 
                         "type": "string", 
