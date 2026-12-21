@@ -1,4 +1,6 @@
+from django.http import FileResponse
 from django.utils.translation import gettext as _
+from arches.app.utils.string_utils import get_str_kwarg_as_bool
 from arches.app.views.search import export_results as arches_export_results
 from arches.app.utils.decorators import group_required
 from arches.app.models.system_settings import settings
@@ -83,6 +85,18 @@ def export_results(request):
     elif format == "pdf":
         exporter = AppSearchResultsExporter(search_request=request)
         export_files, export_info = exporter.pdf_export(format, report_link)
+        if (
+            get_str_kwarg_as_bool("reportexport", request.GET)
+            and len(export_files) == 1
+        ):
+            pdf = export_files[0]
+            pdf["outputfile"].seek(0)
+            return FileResponse(
+                pdf["outputfile"],
+                as_attachment=True,
+                filename=pdf["name"],
+                content_type="application/pdf",
+            )
         return zip_utils.zip_response(
             export_files, zip_file_name=f"{settings.APP_NAME}_export.zip"
         )
